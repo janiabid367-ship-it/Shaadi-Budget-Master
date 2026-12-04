@@ -20,23 +20,35 @@ jobs:
         with:
           node-version: 20
 
-      - name: Install Capacitor
-        run: |
-          npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
-
-      - name: Initialize Capacitor
-        run: |
-          npx cap init "Shaadi Budget Master" "com.jani.shaadibudget" --web-dir=www
-          mkdir -p www
-          cp index.html www/index.html
-          npx cap add android
-
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
+
+      - name: Install Capacitor
+        run: |
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+
+      - name: Initialize Android
+        run: |
+          mkdir -p www
+          cp index.html www/index.html
+          npx cap init "Shaadi Budget Master" "com.jani.shaadibudget" --web-dir=www
+          npx cap add android
+
+      - name: Fix Kotlin duplicate dependencies
+        run: |
+          cat >> android/build.gradle <<'EOF'
+
+          subprojects {
+              configurations.configureEach {
+                  exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'
+                  exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'
+              }
+          }
+          EOF
 
       - name: Build APK
         run: |
