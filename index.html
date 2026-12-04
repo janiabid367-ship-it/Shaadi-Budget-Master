@@ -1,204 +1,78 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ur" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shaadi Budget Master</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#28163f"><title>Shaadi Budget Master</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f4f1f7;color:#252238;font-family:Arial,sans-serif}
-header{background:#54236f;color:white;padding:25px 18px;text-align:center}
-header h1{margin:0 0 8px;font-size:25px}
-header p{margin:0;color:#eee}
-.container{max-width:650px;margin:auto;padding:15px}
-.card{background:white;padding:17px;margin:13px 0;border-radius:14px;box-shadow:0 3px 12px #0000000d}
-h2{font-size:19px;color:#54236f;margin-top:0}
-input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:9px;font-size:16px;background:white}
-button{border:0;border-radius:9px;padding:13px;background:#642b80;color:white;font-size:16px;width:100%;margin-top:8px;cursor:pointer}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:#f4edf8;padding:15px;border-radius:12px;text-align:center}
-.stat strong{display:block;font-size:21px;color:#54236f;margin-top:8px}
-.expense{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding:12px 0;gap:8px}
-.delete{background:#d83c4b;width:auto;padding:8px 12px;margin:0;font-size:13px}
-.small{font-size:13px;color:#777}
-footer{text-align:center;padding:20px;color:#777}
-</style>
-</head>
+:root{--bg:#f6f3f8;--card:#fff;--ink:#241b2d;--muted:#81778a;--purple:#542879;--deep:#28163f;--gold:#d6ad62;--line:#eee8f1;--green:#198754;--red:#c43d52}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Nastaliq Urdu",Arial,sans-serif}header{background:linear-gradient(135deg,var(--deep),#62368a);color:#fff;padding:24px 18px 20px;border-radius:0 0 25px 25px}header .top{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:#ffffff20;display:grid;place-items:center;font-size:27px}h1{font-size:22px;margin:0}header p{margin:6px 0 0;color:#e6dced;font-size:13px}.wrap{max-width:760px;margin:auto;padding:14px 14px 95px}.nav{display:flex;gap:7px;overflow:auto;padding:12px 0;position:sticky;top:0;background:var(--bg);z-index:5}.nav button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--purple);padding:10px 13px;border-radius:22px;font-weight:650}.nav button.active{background:var(--purple);color:white}.page{display:none}.page.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px;margin:10px 0;box-shadow:0 5px 18px #35204408}.card h2{font-size:17px;margin:0 0 13px;color:var(--purple)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:#f5eff9;border-radius:13px;padding:13px;min-width:0}.metric small{color:var(--muted)}.metric strong{display:block;font-size:20px;margin-top:5px;overflow-wrap:anywhere}.metric.gold{background:#fbf5e9}.metric.green{background:#edf7f1}.metric.red{background:#fff0f1}.field{margin:10px 0}label{display:block;font-size:13px;color:#62586b;margin-bottom:5px}input,select,textarea{width:100%;padding:12px;border:1px solid #ded6e4;border-radius:11px;background:#fff;font:inherit;font-size:15px;color:var(--ink)}textarea{min-height:75px}.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.btn{border:0;border-radius:11px;padding:12px 15px;background:var(--purple);color:white;font:inherit;font-weight:650;width:100%;margin-top:7px}.btn.secondary{background:#f0e8f5;color:var(--purple)}.btn.gold{background:#a8792e}.btn.danger{background:#fff0f1;color:var(--red)}.item{border-bottom:1px solid var(--line);padding:11px 0;display:flex;align-items:center;justify-content:space-between;gap:8px}.item:last-child{border:0}.item b{display:block}.muted{color:var(--muted);font-size:12px}.amount{font-weight:750;color:var(--purple);white-space:nowrap}.actions{display:flex;gap:5px}.actions button{border:0;border-radius:8px;padding:7px 9px;background:#f2edf5;color:var(--purple)}.progress{height:10px;background:#eee8f1;border-radius:10px;overflow:hidden;margin:10px 0}.progress span{height:100%;display:block;background:linear-gradient(90deg,var(--purple),var(--gold));width:0}.empty{text-align:center;color:var(--muted);padding:18px 5px}.pill{font-size:11px;background:#f5eff9;color:var(--purple);border-radius:20px;padding:4px 8px}.foot{text-align:center;color:var(--muted);font-size:12px;padding:20px}.hint{font-size:12px;color:var(--muted);line-height:1.7}.total-line{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line)}@media(min-width:600px){.grid.cols3{grid-template-columns:repeat(3,1fr)}}@media print{header,.nav,.no-print,.btn,.actions{display:none!important}.wrap{padding:0}.page{display:none!important}#reports{display:block!important}.card{box-shadow:none;break-inside:avoid}}
+</style></head>
 <body>
-
-<header>
-<h1>💍 Shaadi Budget Master</h1>
-<p>آپ کی شادی، آپ کا بجٹ، مکمل حساب کتاب</p>
-</header>
-
-<div class="container">
-
-<div class="card">
-<h2>💰 شادی کا کل بجٹ</h2>
-<input type="number" id="budget" placeholder="مثلاً 1000000">
-<button onclick="saveBudget()">بجٹ محفوظ کریں</button>
+<header><div class="top"><div class="logo">💍</div><div><h1>Shaadi Budget Master</h1><p>شادی کی منصوبہ بندی، بجٹ اور مکمل حساب ایک جگہ</p></div></div></header>
+<div class="wrap">
+<nav class="nav no-print">
+<button class="active" data-page="home">🏠 خلاصہ</button><button data-page="events">🎉 تقریبات</button><button data-page="expenses">💸 اخراجات</button><button data-page="guests">👥 مہمان</button><button data-page="food">🍽️ کھانا</button><button data-page="reports">📊 رپورٹس</button><button data-page="backup">💾 بیک اپ</button>
+</nav>
+<section id="home" class="page active">
+<div class="card"><h2>💰 بنیادی بجٹ</h2><div class="field"><label>کل شادی بجٹ (روپے)</label><input id="budget" type="number" min="0" placeholder="مثلاً 1500000"></div><div class="field"><label>شادی کا نام / خاندان</label><input id="weddingName" placeholder="مثلاً ابید کی شادی"></div><button class="btn" onclick="saveSettings()">بجٹ محفوظ کریں</button></div>
+<div class="grid">
+<div class="metric"><small>کل بجٹ</small><strong id="mBudget">Rs 0</strong></div><div class="metric gold"><small>کل خرچہ</small><strong id="mSpent">Rs 0</strong></div><div class="metric green"><small>باقی رقم</small><strong id="mRemain">Rs 0</strong></div><div class="metric"><small>کل مہمان</small><strong id="mGuests">0</strong></div>
 </div>
-
-<div class="card">
-<h2>📊 بجٹ کی رپورٹ</h2>
-<div class="stats">
-<div class="stat">کل بجٹ<strong id="totalBudget">0</strong></div>
-<div class="stat">کل خرچہ<strong id="totalSpent">0</strong></div>
-<div class="stat">باقی رقم<strong id="remaining">0</strong></div>
-<div class="stat">مہمان<strong id="guestCount">0</strong></div>
+<div class="card"><h2>📈 بجٹ استعمال</h2><div class="progress"><span id="progress"></span></div><div class="total-line"><span>استعمال شدہ بجٹ</span><b id="percent">0%</b></div><div class="total-line"><span>فی مہمان خرچہ</span><b id="perGuest">Rs 0</b></div><p class="hint">آپ کا ڈیٹا اسی موبائل کے براؤزر/ایپ میں محفوظ ہوتا ہے۔ بیک اپ باقاعدگی سے بنائیں۔</p></div>
+<div class="card"><h2>تقریبات کے حساب سے بجٹ</h2><div id="eventSummary" class="empty">ابھی کوئی تقریب شامل نہیں۔</div></div>
+</section>
+<section id="events" class="page">
+<div class="card"><h2>🎉 نئی تقریب شامل کریں</h2><div class="field"><label>تقریب کا نام</label><input id="evName" placeholder="مہندی، بارات، ولیمہ..."></div><div class="row"><div class="field"><label>تاریخ</label><input id="evDate" type="date"></div><div class="field"><label>مقررہ بجٹ (روپے)</label><input id="evBudget" type="number" min="0" placeholder="0"></div></div><button class="btn" onclick="addEvent()">تقریب محفوظ کریں</button></div>
+<div class="card"><h2>آپ کی تقریبات</h2><div id="eventList"></div></div>
+</section>
+<section id="expenses" class="page">
+<div class="card"><h2>💸 نیا خرچہ درج کریں</h2><div class="field"><label>خرچے کی تفصیل</label><input id="exName" placeholder="مثلاً چکن، ہال ایڈوانس، کپڑے"></div><div class="row"><div class="field"><label>رقم (روپے)</label><input id="exAmount" type="number" min="1" placeholder="رقم"></div><div class="field"><label>تاریخ</label><input id="exDate" type="date"></div></div><div class="row"><div class="field"><label>قسم</label><select id="exCategory"><option>کھانا</option><option>ہال</option><option>ڈیکوریشن</option><option>کپڑے</option><option>زیورات</option><option>فوٹوگرافی</option><option>ٹرانسپورٹ</option><option>تحائف</option><option>دیگر</option></select></div><div class="field"><label>متعلقہ تقریب</label><select id="exEvent"><option value="">عمومی خرچہ</option></select></div></div><div class="field"><label>ادائیگی کی حالت</label><select id="exStatus"><option value="paid">ادا ہوگیا</option><option value="pending">باقی / ادھار</option></select></div><button class="btn" onclick="addExpense()">خرچہ شامل کریں</button></div>
+<div class="card"><h2>اخراجات کی فہرست</h2><div class="field"><label>قسم کے مطابق فلٹر</label><select id="filterCategory" onchange="renderExpenses()"><option value="">تمام اخراجات</option><option>کھانا</option><option>ہال</option><option>ڈیکوریشن</option><option>کپڑے</option><option>زیورات</option><option>فوٹوگرافی</option><option>ٹرانسپورٹ</option><option>تحائف</option><option>دیگر</option></select></div><div id="expenseList"></div></div>
+</section>
+<section id="guests" class="page">
+<div class="card"><h2>👥 مہمانوں کا حساب</h2><div class="row"><div class="field"><label>مرد</label><input id="men" type="number" min="0" value="0"></div><div class="field"><label>خواتین</label><input id="women" type="number" min="0" value="0"></div><div class="field"><label>بچے</label><input id="children" type="number" min="0" value="0"></div><div class="field"><label>اضافی / دیگر</label><input id="otherGuests" type="number" min="0" value="0"></div></div><button class="btn" onclick="saveGuests()">مہمانوں کی تعداد محفوظ کریں</button><div class="metric" style="margin-top:12px"><small>کل مہمان</small><strong id="guestTotal">0</strong></div></div>
+<div class="card"><h2>خاندان / گروپ کی فہرست</h2><div class="field"><label>خاندان یا گروپ کا نام</label><input id="groupName" placeholder="مثلاً ماموں کا خاندان"></div><div class="field"><label>افراد کی تعداد</label><input id="groupCount" type="number" min="1" placeholder="تعداد"></div><button class="btn" onclick="addGroup()">گروپ شامل کریں</button><div id="groupList"></div></div>
+</section>
+<section id="food" class="page">
+<div class="card"><h2>🍽️ کھانے کا کیلکولیٹر</h2><div class="field"><label>مہمانوں کی تعداد</label><input id="foodGuests" type="number" min="0" placeholder="مثلاً 300"></div><div class="row"><div class="field"><label>فی پلیٹ قیمت (روپے)</label><input id="platePrice" type="number" min="0" placeholder="مثلاً 1800"></div><div class="field"><label>اضافی فیصد / ویسٹج</label><input id="wastage" type="number" min="0" max="100" value="5"></div></div><button class="btn" onclick="calcFood()">کھانے کی لاگت نکالیں</button><div id="foodResult" class="metric" style="margin-top:12px"><small>کل متوقع لاگت</small><strong>Rs 0</strong></div><button class="btn secondary" onclick="useFoodExpense()">اس لاگت کو خرچے میں شامل کریں</button></div>
+</section>
+<section id="reports" class="page">
+<div class="card"><h2>📊 مکمل مالی رپورٹ</h2><div class="total-line"><span>کل بجٹ</span><b id="rBudget">Rs 0</b></div><div class="total-line"><span>ادا شدہ اخراجات</span><b id="rPaid">Rs 0</b></div><div class="total-line"><span>باقی ادائیگیاں</span><b id="rPending">Rs 0</b></div><div class="total-line"><span>کل درج شدہ خرچہ</span><b id="rSpent">Rs 0</b></div><div class="total-line"><span>بجٹ میں باقی</span><b id="rRemain">Rs 0</b></div><div class="total-line"><span>مہمان</span><b id="rGuests">0</b></div><h2 style="margin-top:18px">قسم کے مطابق خرچہ</h2><div id="categoryReport"></div><button class="btn" onclick="window.print()">PDF / پرنٹ رپورٹ بنائیں</button><button class="btn secondary" onclick="downloadCSV()">Excel کے لیے CSV ڈاؤن لوڈ</button></div>
+</section>
+<section id="backup" class="page">
+<div class="card"><h2>💾 ڈیٹا بیک اپ</h2><p class="hint">بیک اپ فائل اپنے موبائل میں محفوظ رکھیں۔ موبائل تبدیل ہونے یا ایپ دوبارہ انسٹال کرنے پر اسے واپس درآمد کر سکتے ہیں۔</p><button class="btn" onclick="backup()">بیک اپ ڈاؤن لوڈ کریں</button><div class="field" style="margin-top:18px"><label>پرانا بیک اپ بحال کریں (JSON فائل)</label><input id="restoreFile" type="file" accept=".json,application/json"></div><button class="btn secondary" onclick="restore()">بیک اپ بحال کریں</button><button class="btn danger" onclick="resetAll()">تمام ڈیٹا ختم کریں</button></div>
+</section>
+<div class="foot">Shaadi Budget Master • آپ کی شادی، آپ کا مکمل حساب</div>
 </div>
-</div>
-
-<div class="card">
-<h2>👥 مہمانوں کی تعداد</h2>
-<input type="number" id="guests" placeholder="مہمانوں کی تعداد">
-<button onclick="saveGuests()">مہمان محفوظ کریں</button>
-</div>
-
-<div class="card">
-<h2>➕ نیا خرچہ شامل کریں</h2>
-<input type="text" id="expenseName" placeholder="خرچے کی تفصیل">
-<select id="category">
-<option value="کھانا">کھانا</option>
-<option value="ہال">ہال</option>
-<option value="ڈیکوریشن">ڈیکوریشن</option>
-<option value="کپڑے">کپڑے</option>
-<option value="زیورات">زیورات</option>
-<option value="فوٹوگرافی">فوٹوگرافی</option>
-<option value="ٹرانسپورٹ">ٹرانسپورٹ</option>
-<option value="دیگر">دیگر</option>
-</select>
-<input type="number" id="amount" placeholder="رقم روپے میں">
-<button onclick="addExpense()">خرچہ شامل کریں</button>
-</div>
-
-<div class="card">
-<h2>📋 اخراجات کی تفصیل</h2>
-<div id="expenseList">ابھی کوئی خرچہ شامل نہیں کیا گیا۔</div>
-</div>
-
-<div class="card">
-<h2>📈 مکمل حساب</h2>
-<p>فی مہمان خرچہ: <strong id="perGuest">0 روپے</strong></p>
-<p>بجٹ استعمال: <strong id="percentage">0%</strong></p>
-<button onclick="window.print()">🖨️ رپورٹ پرنٹ کریں</button>
-</div>
-
-</div>
-
-<footer>Shaadi Budget Master © 2026</footer>
-
 <script>
-let budget = Number(localStorage.getItem("weddingBudget")) || 0;
-let guests = Number(localStorage.getItem("weddingGuests")) || 0;
-let expenses = JSON.parse(localStorage.getItem("weddingExpenses") || "[]");
-
-function saveData(){
- localStorage.setItem("weddingBudget",budget);
- localStorage.setItem("weddingGuests",guests);
- localStorage.setItem("weddingExpenses",JSON.stringify(expenses));
-}
-
-function saveBudget(){
- budget=Number(document.getElementById("budget").value);
- if(budget<0){alert("درست بجٹ درج کریں");return;}
- saveData();render();
- alert("بجٹ محفوظ ہوگیا!");
-}
-
-function saveGuests(){
- guests=Number(document.getElementById("guests").value);
- if(guests<0){alert("درست تعداد درج کریں");return;}
- saveData();render();
- alert("مہمانوں کی تعداد محفوظ ہوگئی!");
-}
-
-function addExpense(){
- let name=document.getElementById("expenseName").value.trim();
- let category=document.getElementById("category").value;
- let amount=Number(document.getElementById("amount").value);
-
- if(!name || amount<=0){
-  alert("خرچے کی تفصیل اور درست رقم درج کریں");
-  return;
- }
-
- expenses.push({
-  id:Date.now(),
-  name:name,
-  category:category,
-  amount:amount
- });
-
- saveData();
- document.getElementById("expenseName").value="";
- document.getElementById("amount").value="";
- render();
- alert("خرچہ محفوظ ہوگیا!");
-}
-
-function deleteExpense(id){
- if(confirm("کیا آپ یہ خرچہ ختم کرنا چاہتے ہیں؟")){
-  expenses=expenses.filter(e=>e.id!==id);
-  saveData();
-  render();
- }
-}
-
-function render(){
- let spent=expenses.reduce((sum,e)=>sum+e.amount,0);
- let remaining=budget-spent;
-
- document.getElementById("budget").value=budget||"";
- document.getElementById("guests").value=guests||"";
-
- document.getElementById("totalBudget").innerText=budget.toLocaleString("en-PK");
- document.getElementById("totalSpent").innerText=spent.toLocaleString("en-PK");
- document.getElementById("remaining").innerText=remaining.toLocaleString("en-PK");
- document.getElementById("guestCount").innerText=guests.toLocaleString("en-PK");
-
- document.getElementById("perGuest").innerText=
- guests?(spent/guests).toLocaleString("en-PK",{maximumFractionDigits:0})+" روپے":"0 روپے";
-
- document.getElementById("percentage").innerText=
- budget?((spent/budget)*100).toFixed(1)+"%":"0%";
-
- let list=document.getElementById("expenseList");
-
- if(expenses.length===0){
-  list.innerText="ابھی کوئی خرچہ شامل نہیں کیا گیا۔";
- }else{
-  list.innerHTML="";
-  expenses.forEach(e=>{
-   let div=document.createElement("div");
-   div.className="expense";
-
-   let info=document.createElement("div");
-   let title=document.createElement("strong");
-   title.textContent=e.name;
-   let detail=document.createElement("div");
-   detail.className="small";
-   detail.textContent=e.category;
-
-   info.append(title,detail);
-
-   let price=document.createElement("strong");
-   price.textContent="Rs. "+e.amount.toLocaleString("en-PK");
-
-   let del=document.createElement("button");
-   del.className="delete";
-   del.textContent="حذف";
-   del.onclick=()=>deleteExpense(e.id);
-
-   div.append(info,price,del);
-   list.appendChild(div);
-  });
- }
-}
-
-render();
-</script>
-
-</body>
-</html>
+const KEY='sbm_complete_v2';
+let data={budget:0,name:'',guests:{men:0,women:0,children:0,other:0},events:[],expenses:[],groups:[]};
+function load(){try{let x=JSON.parse(localStorage.getItem(KEY));if(x)data={...data,...x}}catch(e){};if(!data.budget&&!data.expenses.length){let old=Number(localStorage.getItem('weddingBudget'))||0;let oldg=Number(localStorage.getItem('weddingGuests'))||0;let olde=JSON.parse(localStorage.getItem('weddingExpenses')||'[]');if(old||oldg||olde.length){data.budget=old;data.guests.other=oldg;data.expenses=olde.map(e=>({...e,date:e.date||'',status:e.status||'paid',eventId:e.eventId||''}))}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function n(id){return Number(document.getElementById(id).value)||0}
+function val(id){return document.getElementById(id).value.trim()}
+function money(v){return 'Rs '+Math.round(v||0).toLocaleString('en-PK')}
+function totalGuests(){return Object.values(data.guests).reduce((a,b)=>a+(Number(b)||0),0)}
+function spent(){return data.expenses.reduce((s,e)=>s+Number(e.amount||0),0)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.page).classList.add('active');render()});
+function saveSettings(){data.budget=n('budget');data.name=val('weddingName');save();alert('بجٹ محفوظ ہوگیا')}
+function addEvent(){let name=val('evName');if(!name)return alert('تقریب کا نام لکھیں');data.events.push({id:Date.now(),name,date:val('evDate'),budget:n('evBudget')});document.getElementById('evName').value='';document.getElementById('evBudget').value='';save()}
+function delEvent(id){if(confirm('یہ تقریب حذف کریں؟')){data.events=data.events.filter(e=>e.id!==id);save()}}
+function addExpense(){let name=val('exName'),amount=n('exAmount');if(!name||amount<=0)return alert('تفصیل اور درست رقم درج کریں');data.expenses.push({id:Date.now(),name,amount,category:val('exCategory'),date:val('exDate'),status:val('exStatus'),eventId:val('exEvent')});document.getElementById('exName').value='';document.getElementById('exAmount').value='';save()}
+function delExpense(id){if(confirm('یہ خرچہ حذف کریں؟')){data.expenses=data.expenses.filter(e=>e.id!==id);save()}}
+function saveGuests(){data.guests={men:n('men'),women:n('women'),children:n('children'),other:n('otherGuests')};save();alert('مہمان محفوظ ہوگئے')}
+function addGroup(){let name=val('groupName'),count=n('groupCount');if(!name||count<1)return alert('نام اور تعداد درج کریں');data.groups.push({id:Date.now(),name,count});document.getElementById('groupName').value='';document.getElementById('groupCount').value='';save()}
+function delGroup(id){data.groups=data.groups.filter(g=>g.id!==id);save()}
+let foodCost=0;
+function calcFood(){let g=n('foodGuests'),p=n('platePrice'),w=n('wastage');foodCost=Math.ceil(g*(1+w/100))*p;document.getElementById('foodResult').innerHTML='<small>کل متوقع لاگت</small><strong>'+money(foodCost)+'</strong><div class="muted">پلیٹس بشمول اضافی: '+Math.ceil(g*(1+w/100))+'</div>'}
+function useFoodExpense(){if(!foodCost)return alert('پہلے لاگت نکالیں');data.expenses.push({id:Date.now(),name:'کھانے کی متوقع لاگت',amount:foodCost,category:'کھانا',date:new Date().toISOString().slice(0,10),status:'pending',eventId:''});save();alert('خرچہ شامل ہوگیا')}
+function renderEvents(){document.getElementById('eventList').innerHTML=data.events.length?data.events.map(e=>`<div class="item"><div><b>${esc(e.name)}</b><span class="muted">${esc(e.date||'تاریخ مقرر نہیں')} • بجٹ ${money(e.budget)}</span></div><div class="actions"><button onclick="delEvent(${e.id})">حذف</button></div></div>`).join(''):'<div class="empty">ابھی کوئی تقریب شامل نہیں۔</div>';let sel=document.getElementById('exEvent');let v=sel.value;sel.innerHTML='<option value="">عمومی خرچہ</option>'+data.events.map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join('');sel.value=v}
+function renderExpenses(){let f=document.getElementById('filterCategory')?.value||'';let list=data.expenses.filter(e=>!f||e.category===f);document.getElementById('expenseList').innerHTML=list.length?list.slice().reverse().map(e=>`<div class="item"><div><b>${esc(e.name)}</b><span class="muted">${esc(e.category)} • ${esc(e.date||'تاریخ نہیں')} • ${e.status==='pending'?'باقی ادائیگی':'ادا شدہ'}</span></div><div><div class="amount">${money(e.amount)}</div><div class="actions"><button onclick="delExpense(${e.id})">حذف</button></div></div></div>`).join(''):'<div class="empty">اس فہرست میں کوئی خرچہ نہیں۔</div>'}
+function render(){let s=spent(),g=totalGuests(),r=data.budget-s;document.getElementById('budget').value=data.budget||'';document.getElementById('weddingName').value=data.name||'';document.getElementById('mBudget').textContent=money(data.budget);document.getElementById('mSpent').textContent=money(s);document.getElementById('mRemain').textContent=money(r);document.getElementById('mGuests').textContent=g.toLocaleString('en-PK');document.getElementById('progress').style.width=Math.min(100,data.budget?s/data.budget*100:0)+'%';document.getElementById('percent').textContent=(data.budget?(s/data.budget*100):0).toFixed(1)+'%';document.getElementById('perGuest').textContent=money(g?s/g:0);document.getElementById('men').value=data.guests.men||0;document.getElementById('women').value=data.guests.women||0;document.getElementById('children').value=data.guests.children||0;document.getElementById('otherGuests').value=data.guests.other||0;document.getElementById('guestTotal').textContent=g;document.getElementById('rBudget').textContent=money(data.budget);document.getElementById('rPaid').textContent=money(data.expenses.filter(e=>e.status==='paid').reduce((a,e)=>a+e.amount,0));document.getElementById('rPending').textContent=money(data.expenses.filter(e=>e.status==='pending').reduce((a,e)=>a+e.amount,0));document.getElementById('rSpent').textContent=money(s);document.getElementById('rRemain').textContent=money(r);document.getElementById('rGuests').textContent=g;let cats={};data.expenses.forEach(e=>cats[e.category]=(cats[e.category]||0)+e.amount);document.getElementById('categoryReport').innerHTML=Object.keys(cats).length?Object.entries(cats).map(([k,v])=>`<div class="total-line"><span>${esc(k)}</span><b>${money(v)}</b></div>`).join(''):'<div class="empty">ابھی رپورٹ کے لیے ڈیٹا نہیں۔</div>';document.getElementById('eventSummary').innerHTML=data.events.length?data.events.map(e=>{let x=data.expenses.filter(z=>String(z.eventId)===String(e.id)).reduce((a,z)=>a+z.amount,0);return `<div class="total-line"><span>${esc(e.name)}</span><b>${money(x)} / ${money(e.budget)}</b></div>`}).join(''):'ابھی کوئی تقریب شامل نہیں۔';renderEvents();renderExpenses();document.getElementById('groupList').innerHTML=data.groups.length?data.groups.map(g=>`<div class="item"><div><b>${esc(g.name)}</b><span class="muted">${g.count} افراد</span></div><button onclick="delGroup(${g.id})">حذف</button></div>`).join(''):'<div class="empty">ابھی کوئی گروپ نہیں۔</div>'}
+function backup(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='shaadi-budget-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function restore(){let f=document.getElementById('restoreFile').files[0];if(!f)return alert('پہلے بیک اپ فائل منتخب کریں');let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x||!Array.isArray(x.expenses)||!Array.isArray(x.events))throw 0;data={...data,...x};save();alert('بیک اپ بحال ہوگیا')}catch(e){alert('یہ بیک اپ فائل درست نہیں')}};r.readAsText(f)}
+function downloadCSV(){let rows=[['تفصیل','قسم','رقم','تاریخ','حالت'],...data.expenses.map(e=>[e.name,e.category,e.amount,e.date,e.status==='paid'?'ادا شدہ':'باقی'])];let csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='shaadi-expenses.csv';a.click();URL.revokeObjectURL(a.href)}
+function resetAll(){if(confirm('کیا واقعی تمام ڈیٹا ہمیشہ کے لیے ختم کرنا ہے؟ پہلے بیک اپ بنالیں۔')){localStorage.removeItem(KEY);data={budget:0,name:'',guests:{men:0,women:0,children:0,other:0},events:[],expenses:[],groups:[]};save()}}
+load();render();
+</script></body></html>
