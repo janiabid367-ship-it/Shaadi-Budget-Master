@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shaadi Budget Master</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f1f7;color:#252238;font-family:Arial,sans-serif}
+header{background:#54236f;color:white;padding:25px 18px;text-align:center}
+header h1{margin:0 0 8px;font-size:25px}
+header p{margin:0;color:#eee}
+.container{max-width:650px;margin:auto;padding:15px}
+.card{background:white;padding:17px;margin:13px 0;border-radius:14px;box-shadow:0 3px 12px #0000000d}
+h2{font-size:19px;color:#54236f;margin-top:0}
+input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:9px;font-size:16px;background:white}
+button{border:0;border-radius:9px;padding:13px;background:#642b80;color:white;font-size:16px;width:100%;margin-top:8px;cursor:pointer}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#f4edf8;padding:15px;border-radius:12px;text-align:center}
+.stat strong{display:block;font-size:21px;color:#54236f;margin-top:8px}
+.expense{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding:12px 0;gap:8px}
+.delete{background:#d83c4b;width:auto;padding:8px 12px;margin:0;font-size:13px}
+.small{font-size:13px;color:#777}
+footer{text-align:center;padding:20px;color:#777}
+</style>
+</head>
+<body>
+
+<header>
+<h1>💍 Shaadi Budget Master</h1>
+<p>آپ کی شادی، آپ کا بجٹ، مکمل حساب کتاب</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>💰 شادی کا کل بجٹ</h2>
+<input type="number" id="budget" placeholder="مثلاً 1000000">
+<button onclick="saveBudget()">بجٹ محفوظ کریں</button>
+</div>
+
+<div class="card">
+<h2>📊 بجٹ کی رپورٹ</h2>
+<div class="stats">
+<div class="stat">کل بجٹ<strong id="totalBudget">0</strong></div>
+<div class="stat">کل خرچہ<strong id="totalSpent">0</strong></div>
+<div class="stat">باقی رقم<strong id="remaining">0</strong></div>
+<div class="stat">مہمان<strong id="guestCount">0</strong></div>
+</div>
+</div>
+
+<div class="card">
+<h2>👥 مہمانوں کی تعداد</h2>
+<input type="number" id="guests" placeholder="مہمانوں کی تعداد">
+<button onclick="saveGuests()">مہمان محفوظ کریں</button>
+</div>
+
+<div class="card">
+<h2>➕ نیا خرچہ شامل کریں</h2>
+<input type="text" id="expenseName" placeholder="خرچے کی تفصیل">
+<select id="category">
+<option value="کھانا">کھانا</option>
+<option value="ہال">ہال</option>
+<option value="ڈیکوریشن">ڈیکوریشن</option>
+<option value="کپڑے">کپڑے</option>
+<option value="زیورات">زیورات</option>
+<option value="فوٹوگرافی">فوٹوگرافی</option>
+<option value="ٹرانسپورٹ">ٹرانسپورٹ</option>
+<option value="دیگر">دیگر</option>
+</select>
+<input type="number" id="amount" placeholder="رقم روپے میں">
+<button onclick="addExpense()">خرچہ شامل کریں</button>
+</div>
+
+<div class="card">
+<h2>📋 اخراجات کی تفصیل</h2>
+<div id="expenseList">ابھی کوئی خرچہ شامل نہیں کیا گیا۔</div>
+</div>
+
+<div class="card">
+<h2>📈 مکمل حساب</h2>
+<p>فی مہمان خرچہ: <strong id="perGuest">0 روپے</strong></p>
+<p>بجٹ استعمال: <strong id="percentage">0%</strong></p>
+<button onclick="window.print()">🖨️ رپورٹ پرنٹ کریں</button>
+</div>
+
+</div>
+
+<footer>Shaadi Budget Master © 2026</footer>
+
+<script>
+let budget = Number(localStorage.getItem("weddingBudget")) || 0;
+let guests = Number(localStorage.getItem("weddingGuests")) || 0;
+let expenses = JSON.parse(localStorage.getItem("weddingExpenses") || "[]");
+
+function saveData(){
+ localStorage.setItem("weddingBudget",budget);
+ localStorage.setItem("weddingGuests",guests);
+ localStorage.setItem("weddingExpenses",JSON.stringify(expenses));
+}
+
+function saveBudget(){
+ budget=Number(document.getElementById("budget").value);
+ if(budget<0){alert("درست بجٹ درج کریں");return;}
+ saveData();render();
+ alert("بجٹ محفوظ ہوگیا!");
+}
+
+function saveGuests(){
+ guests=Number(document.getElementById("guests").value);
+ if(guests<0){alert("درست تعداد درج کریں");return;}
+ saveData();render();
+ alert("مہمانوں کی تعداد محفوظ ہوگئی!");
+}
+
+function addExpense(){
+ let name=document.getElementById("expenseName").value.trim();
+ let category=document.getElementById("category").value;
+ let amount=Number(document.getElementById("amount").value);
+
+ if(!name || amount<=0){
+  alert("خرچے کی تفصیل اور درست رقم درج کریں");
+  return;
+ }
+
+ expenses.push({
+  id:Date.now(),
+  name:name,
+  category:category,
+  amount:amount
+ });
+
+ saveData();
+ document.getElementById("expenseName").value="";
+ document.getElementById("amount").value="";
+ render();
+ alert("خرچہ محفوظ ہوگیا!");
+}
+
+function deleteExpense(id){
+ if(confirm("کیا آپ یہ خرچہ ختم کرنا چاہتے ہیں؟")){
+  expenses=expenses.filter(e=>e.id!==id);
+  saveData();
+  render();
+ }
+}
+
+function render(){
+ let spent=expenses.reduce((sum,e)=>sum+e.amount,0);
+ let remaining=budget-spent;
+
+ document.getElementById("budget").value=budget||"";
+ document.getElementById("guests").value=guests||"";
+
+ document.getElementById("totalBudget").innerText=budget.toLocaleString("en-PK");
+ document.getElementById("totalSpent").innerText=spent.toLocaleString("en-PK");
+ document.getElementById("remaining").innerText=remaining.toLocaleString("en-PK");
+ document.getElementById("guestCount").innerText=guests.toLocaleString("en-PK");
+
+ document.getElementById("perGuest").innerText=
+ guests?(spent/guests).toLocaleString("en-PK",{maximumFractionDigits:0})+" روپے":"0 روپے";
+
+ document.getElementById("percentage").innerText=
+ budget?((spent/budget)*100).toFixed(1)+"%":"0%";
+
+ let list=document.getElementById("expenseList");
+
+ if(expenses.length===0){
+  list.innerText="ابھی کوئی خرچہ شامل نہیں کیا گیا۔";
+ }else{
+  list.innerHTML="";
+  expenses.forEach(e=>{
+   let div=document.createElement("div");
+   div.className="expense";
+
+   let info=document.createElement("div");
+   let title=document.createElement("strong");
+   title.textContent=e.name;
+   let detail=document.createElement("div");
+   detail.className="small";
+   detail.textContent=e.category;
+
+   info.append(title,detail);
+
+   let price=document.createElement("strong");
+   price.textContent="Rs. "+e.amount.toLocaleString("en-PK");
+
+   let del=document.createElement("button");
+   del.className="delete";
+   del.textContent="حذف";
+   del.onclick=()=>deleteExpense(e.id);
+
+   div.append(info,price,del);
+   list.appendChild(div);
+  });
+ }
+}
+
+render();
+</script>
+
+</body>
+</html>
